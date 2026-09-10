@@ -9,6 +9,8 @@ CONFIG_DIR="$HOME/.config"
 echo "Installing dotfiles from $DOTFILES"
 echo
 
+shopt -s dotglob
+
 # Create ~/.config if it doesn't exist
 mkdir -p "$CONFIG_DIR"
 
