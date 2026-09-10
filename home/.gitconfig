@@ -1,2 +1,7 @@
 [init]
 	defaultBranch = main
+[user]
+	email = 72576705+ulises-aragon@users.noreply.github.com
+	name = Ulises Aragon
+[core]
+	sshCommand = ssh -i ~/.ssh/id_ed25519
