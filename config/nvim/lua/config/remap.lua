@@ -1,6 +1,3 @@
--- set explore
--- vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
-
 -- move highlighted text
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
@@ -27,6 +24,9 @@ local telescope = require("telescope.builtin")
 vim.keymap.set("n", "<leader>ff", telescope.find_files)
 vim.keymap.set("n", "<leader>fg", telescope.live_grep)
 
+-- replace all occurrences of current word
+vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+
 -- harpoon
 local harpoon = require("harpoon")
 
@@ -43,3 +43,7 @@ vim.keymap.set("n", "<C-l>", function() harpoon:list():select(4) end)
 vim.keymap.set("n", "<leader>Left", function() harpoon:list():prev() end)
 vim.keymap.set("n", "<leader><Right>", function() harpoon:list():next() end)
 
+--nvim-tree
+local nvim_tree = require("nvim-tree.api")
+
+vim.keymap.set("n", "<leader>e", nvim_tree.tree.toggle)

@@ -4,6 +4,10 @@ vim.g.mapleader = " "
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
+-- disabling netrw plugin
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- 4 space tabs
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
@@ -26,5 +30,3 @@ vim.opt.termguicolors = true
 -- fast update time
 vim.opt.updatetime = 50
 
--- replace all occurrences of current word
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
