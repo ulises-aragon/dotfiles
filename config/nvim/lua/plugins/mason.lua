@@ -5,6 +5,7 @@ return {
             exclude = {
                 "luau_lsp",
                 "roslyn-language-server",
+                "jdtls",
             },
         },
     },

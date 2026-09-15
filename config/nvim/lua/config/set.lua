@@ -30,3 +30,31 @@ vim.opt.termguicolors = true
 -- fast update time
 vim.opt.updatetime = 50
 
+-- clipboard for wsl
+if vim.fn.has("wsl") == 1 then
+    vim.g.clipboard = {
+        name = "windows-clipboard",
+
+        copy = {
+            ["+"] = "clip.exe",
+            ["*"] = "clip.exe",
+        },
+
+        paste = {
+            ["+"] = {
+                "powershell.exe",
+                "-NoProfile",
+                "-Command",
+                "Get-Clipboard -Raw",
+            },
+            ["*"] = {
+                "powershell.exe",
+                "-NoProfile",
+                "-Command",
+                "Get-Clipboard -Raw",
+            },
+        },
+
+        cache_enabled = 0,
+    }
+end
