@@ -85,20 +85,32 @@ local function set_theme()
     vim.cmd.colorscheme "catppuccin-nvim"
 end
 
-vim.g.clipboard = {
-    name = "windows-clipboard",
+if vim.fn.has("wsl") == 1 then
+    vim.g.clipboard = {
+        name = "windows-clipboard",
 
-    copy = {
-        ["+"] = "clip.exe",
-        ["*"] = "clip.exe",
-    },
+        copy = {
+            ["+"] = "clip.exe",
+            ["*"] = "clip.exe",
+        },
 
-    paste = {
-        ["+"] = { "powershell.exe", "-NoProfile", "-Command", "Get-Clipboard -Raw" },
-        ["*"] = { "powershell.exe", "-NoProfile", "-Command", "Get-Clipboard -Raw" },
-    },
+        paste = {
+            ["+"] = {
+                "powershell.exe",
+                "-NoProfile",
+                "-Command",
+                "Get-Clipboard -Raw",
+            },
+            ["*"] = {
+                "powershell.exe",
+                "-NoProfile",
+                "-Command",
+                "Get-Clipboard -Raw",
+            },
+        },
 
-    cache_enabled = 0,
-}
+        cache_enabled = 0,
+    }
+end
 
 set_theme()
